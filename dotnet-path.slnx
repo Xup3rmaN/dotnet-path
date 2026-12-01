@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/Less 1/">
+    <Project Path="Less 1/Less 1/Less 1.csproj" />
+  </Folder>
+  <Folder Name="/Less 2/">
+    <Project Path="Less 2/Less 2/Less 2.csproj" />
+  </Folder>
+  <Folder Name="/Less 3/">
+    <Project Path="Less 3/Less 3/Less 3.csproj" />
+  </Folder>
+</Solution>
