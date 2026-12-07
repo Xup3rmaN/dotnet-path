@@ -1,10 +1,9 @@
 ﻿Console.OutputEncoding = System.Text.Encoding.UTF8;
-int max = 0;
-int sum = 0;
-int count = 0;
-string[] arr_categoryName = { "Еда", "Транспорт", "Развлечения", "Другое" };
-int[] arr_limits = { 800, 300, 500, 400 };
-List<int> user_amount = [];
+string[] categoryNames = { "Еда", "Транспорт", "Развлечения", "Другое" };
+int[] limits = { 800, 300, 500, 400 };
+List<int> amounts = [];
+List<int> categories = [];
+int[] spentByCategory = new int[categoryNames.Length];
 while (true)
 {
 
@@ -28,12 +27,15 @@ while (true)
             continue;
         }
         else
+        {
             isAmountInvalid = false;
+
+        }
     } while (isAmountInvalid);
     if (amount == 0) break;
     do//делаем пока категория неправильная
     {
-        Console.Write($"Категория (1–{arr_categoryName.Length}): ");
+        Console.Write($"Категория (1–{categoryNames.Length}): ");
         string? categoryInput = Console.ReadLine();
         if (!int.TryParse(categoryInput, out category))
         {
@@ -48,52 +50,47 @@ while (true)
         else
         {
             isCategoryInvalid = false;
+            categories.Add(category);
+            amounts.Add(amount);
+            spentByCategory[category - 1] += amount;
         }
 
     } while (isCategoryInvalid);
-
-    string categoryName = GetCategoryName(category);
-
-    int limit = GetLimit(category);
-
-    WriteResult(limit, categoryName, amount);
-
-
-    if (amount > max)
-    {
-        max = amount;
-    }
-    count += 1;
-    sum += amount;
 }
-Console.WriteLine($"=== Итог дня ===\nПокупок: {count}\nВсего: {sum} ₽\nСамая большая покупка: {max} ₽\n");
-int days = 7;
-Console.WriteLine($"=== Прогноз на неделю ===");
-for (int i = 1; i <= days; i++)
+Console.WriteLine($"Покупки за день: ");
+for (int i = 0; i < amounts.Count; i++)//выводим все покупки за день
 {
-    Console.WriteLine($"День {i}: {sum * i} ₽");
+    Console.WriteLine($"{i + 1}. {GetCategoryName(categories[i])} — {amounts[i]} ₽");
 }
+Console.WriteLine($"\nПо категориям: ");
+for (int i = 0; i < categoryNames.Length; i++)
+{
+    WriteResult(spentByCategory[i], GetLimit(categories[i]), categoryNames[i]);//выводим покупки по категориям
+}
+int total = 0;//накопитель общей суммы
+for (int i = 0; i < spentByCategory.Length; i++)
+    total += spentByCategory[i];
+Console.WriteLine($"\nВсего: {total} ₽, покупок: {amounts.Count}");
 
 bool IsValidCategory(int category)//проверяем, существует ли введенная категория
 {
-    return category <= arr_categoryName.Length && category > 0;
+    return category <= categoryNames.Length && category > 0;
 }
 string GetCategoryName(int category)//получаем название категории по номеру категории
 {
-    string categoryName = arr_categoryName[category - 1];
+    string categoryName = categoryNames[category - 1];
     return categoryName;
 }
 int GetLimit(int category)//получаем лимит по категории
 {
-    int limit = arr_limits[category - 1];
+    int limit = limits[category - 1];
     return limit;
 }
-void WriteResult(int limit, string categoryName, int amount)//выводим результат: уложились ли в лимит по категории с нашей суммой
+void WriteResult(int spent, int limit, string name)//выводим результат: уложились ли в лимит по категории с нашей суммой
 {
 
-    if (limit >= amount)
-        Console.WriteLine($"{categoryName}: {amount} ₽ — в пределах лимита, осталось {limit - amount} ₽\n");
+    if (limit >= spent)
+        Console.WriteLine($"{name}: {spent} ₽ из {limit} ₽ — осталось {limit - spent} ₽");
     else
-        Console.WriteLine($"{categoryName}: {amount} ₽ — лимит {limit} ₽, превышение {amount - limit} ₽\n");
-
+        Console.WriteLine($"{name}: {spent} ₽ из {limit} ₽ — превышение {spent - limit} ₽");
 }

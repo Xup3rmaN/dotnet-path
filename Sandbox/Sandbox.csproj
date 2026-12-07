@@ -7,8 +7,4 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\Less 5\Less 5.csproj" />
-  </ItemGroup>
-
 </Project>

@@ -9,6 +9,6 @@
     <Project Path="Less 3/Less 3/Less 3.csproj" />
   </Folder>
   <Project Path="Less 4 (cycles)/Less 4 (cycles).csproj" Id="c39d237f-6cd4-455f-a2e2-fe5003e2ed79" />
-  <Project Path="Less 5 nout/Less 5 nout.csproj" Id="4b7e2351-ca1c-46b8-9371-4bb1da098166" />
+  <Project Path="Less 5 nout/Less 5 nout.csproj" />
   <Project Path="Sandbox/Sandbox.csproj" Id="a9ea84a5-0c5b-4481-9c4c-504ab805d25b" />
 </Solution>
