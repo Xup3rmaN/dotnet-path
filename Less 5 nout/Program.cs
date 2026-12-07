@@ -65,8 +65,8 @@ for (int i = 0; i < amounts.Count; i++)//выводим все покупки з
 Console.WriteLine($"\nПо категориям: ");
 for (int i = 0; i < categoryNames.Length; i++)
 {
-    WriteResult(spentByCategory[i], GetLimit(categories[i]), categoryNames[i]);//выводим покупки по категориям
-}
+    WriteResult(spentByCategory[i], GetLimit(i+1), categoryNames[i]);//выводим покупки по категориям
+} 
 int total = 0;//накопитель общей суммы
 for (int i = 0; i < spentByCategory.Length; i++)
     total += spentByCategory[i];
