@@ -8,7 +8,12 @@
   <Folder Name="/Less 3/">
     <Project Path="Less 3/Less 3/Less 3.csproj" />
   </Folder>
+  <Project Path="Exam Practice/Exam Practice.csproj" Id="1c6e0c61-0b71-4945-95d5-a923fe9a273b" />
+  <Project Path="gradebook/gradebook.csproj" Id="7bfa1078-3019-467d-be3f-de1e255e62f2" />
+  <Project Path="guess the num/guess the num.csproj" Id="639cf821-5dc3-4ee9-8f3d-d10517c09902" />
   <Project Path="Less 4 (cycles)/Less 4 (cycles).csproj" Id="c39d237f-6cd4-455f-a2e2-fe5003e2ed79" />
   <Project Path="Less 5 nout/Less 5 nout.csproj" />
+  <Project Path="Multiply Table/Multiply Table.csproj" Id="b472e7ed-a563-4861-9b79-3ed24e5ed9fb" />
   <Project Path="Sandbox/Sandbox.csproj" Id="a9ea84a5-0c5b-4481-9c4c-504ab805d25b" />
+  <Project Path="Weekdays/Weekdays.csproj" Id="db1c1548-5ef7-4a9f-b83c-a23c88f9cfd9" />
 </Solution>
