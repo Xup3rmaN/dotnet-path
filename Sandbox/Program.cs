@@ -1,5 +1,7 @@
-﻿int[] votes = new int[3];          // голоса за варианты 1, 2, 3 — все по 0
-int[] ballots = { 2, 1, 2, 3, 2 }; // кто за что голосовал
+﻿int total = 0;
+for (int i = 1; i <= 3; i++)
+{
 
-foreach (int choice in ballots)
-    votes[choice - 1]++;
+    total += i;
+}
+Console.WriteLine(total);
