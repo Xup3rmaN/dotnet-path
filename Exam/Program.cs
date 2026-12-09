@@ -64,7 +64,7 @@ if (minutes.Count == 0)
 Console.WriteLine("\nТренировки: ");
 for (int i = 0; i < minutes.Count; i++)
 {
-    Console.WriteLine($"{i + 1}. {types[i]} — {minutes[i]} мин");
+    Console.WriteLine($"{i + 1}. {GetTrainingName(types[i])} — {minutes[i]} мин");
 }
 Console.WriteLine("\nПо видам: ");
 for (int i = 0; i < accumulatedTrainings.Length; i++)
