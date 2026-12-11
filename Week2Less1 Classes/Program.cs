@@ -66,7 +66,7 @@ if (orderItems.Count == 0)
 Console.WriteLine("\nЗаказ: ");
 for (int i = 0; i < orderItems.Count; i++)
 {
-    Console.WriteLine($"{i + 1}. {orderItems[i].Drink.Name} — {orderItems[i].Quantity} шт. — {orderItems[i].GetCost()} ₽");
+    orderItems[i].Print(i);
 }
 Console.WriteLine("\nЧашек по напиткам: ");
 for (int i = 0; i < drinks.Length; i++)
@@ -93,6 +93,10 @@ class OrderItem
     public int GetCost()
     {
         return Quantity * Drink.Price;
+    }
+    public void Print(int number)
+    {
+        Console.WriteLine($"{number + 1}. {Drink.Name} — {Quantity} шт. — {GetCost()} ₽");
     }
 }
 class Drink
