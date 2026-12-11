@@ -17,5 +17,6 @@
   <Project Path="Less 5 nout/Less 5 nout.csproj" />
   <Project Path="Multiply Table/Multiply Table.csproj" Id="b472e7ed-a563-4861-9b79-3ed24e5ed9fb" />
   <Project Path="Sandbox/Sandbox.csproj" Id="a9ea84a5-0c5b-4481-9c4c-504ab805d25b" />
+  <Project Path="Week2Less1 Classes/Week2Less1 Classes.csproj" Id="b9665d84-2bc2-45d5-acac-070c6dd54bc6" />
   <Project Path="Weekdays/Weekdays.csproj" Id="db1c1548-5ef7-4a9f-b83c-a23c88f9cfd9" />
 </Solution>
