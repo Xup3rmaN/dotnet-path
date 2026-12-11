@@ -85,9 +85,9 @@ class OrderItem
 {
     public Drink Drink;
     public int Quantity;
-    public OrderItem(Drink Drink, int quantity)
+    public OrderItem(Drink drink, int quantity)
     {
-        this.Drink = Drink;
+        Drink = drink;
         Quantity = quantity;
     }
     public int GetCost()
