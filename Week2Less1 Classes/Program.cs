@@ -1,8 +1,8 @@
 ﻿Console.OutputEncoding = System.Text.Encoding.UTF8;
 Drink[] drinks = {
-    new Drink("Эспрессо", 150), 
+    new Drink("Эспрессо", 150),
     new Drink("Капучино", 220),
-    new Drink("Латте", 250) 
+    new Drink("Латте", 250)
 };
 List<OrderItem> orderItems = [];
 int sum = 0;
@@ -74,7 +74,8 @@ for (int i = 0; i < drinks.Length; i++)
     int cupCount = 0;
     for (int j = 0; j < orderItems.Count; j++)
     {
-        if (orderItems[j].Drink == drinks[i]){
+        if (orderItems[j].Drink == drinks[i])
+        {
             cupCount += orderItems[j].Quantity;
         }
     }
