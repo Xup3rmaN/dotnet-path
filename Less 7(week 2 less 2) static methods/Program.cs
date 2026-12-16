@@ -4,6 +4,7 @@ Drink[] drinks = {
     new Drink("Капучино", 220),
     new Drink("Латте", 250)
 };
+
 List<OrderItem> orderItems = [];
 int sum = 0;
 int expencive = 0;
