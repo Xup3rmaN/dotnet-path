@@ -7,7 +7,7 @@ Drink[] drinks = {
 
 List<OrderItem> orderItems = [];
 int sum = 0;
-int expencive = 0;
+int expensive = 0;
 while (true)
 {
     int correctOrderNum = Input.ReadNumber($"Напиток (1—{drinks.Length}, 0 — конец): ", 0, drinks.Length);
@@ -15,7 +15,7 @@ while (true)
     int correctQuantityNum = Input.ReadNumber("Количество: ", 1, OrderItem.MaxQuantity);
     OrderItem position = new OrderItem(drinks[correctOrderNum - 1], correctQuantityNum);
     orderItems.Add(position);
-    if (position.GetCost() > expencive) expencive = position.GetCost();
+    if (position.GetCost() > expensive) expensive = position.GetCost();
     sum += position.GetCost();
 }
 if (orderItems.Count == 0)
@@ -41,7 +41,7 @@ for (int i = 0; i < drinks.Length; i++)
     }
     Console.WriteLine($"{drinks[i].GetName()}: {cupCount}");
 }
-Console.WriteLine($"\nИтого: {sum} ₽\nСамая дорогая позиция: {expencive} ₽\nСредняя позиция: {sum / (double)orderItems.Count} ₽");
+Console.WriteLine($"\nИтого: {sum} ₽\nСамая дорогая позиция: {expensive} ₽\nСредняя позиция: {sum / (double)orderItems.Count} ₽");
 Console.WriteLine($"Создано позиций: {OrderItem.CreatedCount}");
 static class Input
 {
@@ -51,17 +51,17 @@ static class Input
         {
             Console.Write(prompt);
             string? input = Console.ReadLine();
-            if (!int.TryParse(input, out int number))
+            if (!int.TryParse(input, out int userNum))
             {
                 Console.WriteLine("Нужно число");
                 continue;
             }
-            if (number < min || number > max)
+            if (userNum < min || userNum > max)
             {
                 Console.WriteLine($"Нужно число от {min} до {max}");
                 continue;
             }
-            return number;
+            return userNum;
         }
     }
 
