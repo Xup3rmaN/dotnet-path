@@ -11,8 +11,8 @@ int mostExpensiveCost = 0;
 
 while (true)
 {
-    int drinkNumber = Input.ReadNumber($"Напиток ({OrderItem.MaxQuantity}—{drinks.Length}, 0 — конец): ", OrderItem.ExitCode, drinks.Length);
-    if (drinkNumber == 0) break;
+    int drinkNumber = Input.ReadNumber($"Напиток ({OrderItem.MinQuantity}—{drinks.Length}, {OrderItem.ExitCode} — конец): ", OrderItem.ExitCode, drinks.Length);
+    if (drinkNumber == OrderItem.ExitCode) break;
     int quantity = Input.ReadNumber("Количество: ", OrderItem.MinQuantity, OrderItem.MaxQuantity);
     OrderItem position = new OrderItem(drinks[drinkNumber - 1], quantity);
     int positionCost = position.GetCost();
