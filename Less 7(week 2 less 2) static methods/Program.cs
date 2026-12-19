@@ -6,17 +6,19 @@ Drink[] drinks = {
 };
 
 List<OrderItem> orderItems = [];
-int sum = 0;
-int expensive = 0;
+int totalCost = 0;
+int mostExpensiveCost = 0;
+
 while (true)
 {
-    int correctOrderNum = Input.ReadNumber($"Напиток (1—{drinks.Length}, 0 — конец): ", 0, drinks.Length);
-    if (correctOrderNum == 0) break;
-    int correctQuantityNum = Input.ReadNumber("Количество: ", 1, OrderItem.MaxQuantity);
-    OrderItem position = new OrderItem(drinks[correctOrderNum - 1], correctQuantityNum);
+    int drinkNumber = Input.ReadNumber($"Напиток ({OrderItem.MaxQuantity}—{drinks.Length}, 0 — конец): ", OrderItem.ExitCode, drinks.Length);
+    if (drinkNumber == 0) break;
+    int quantity = Input.ReadNumber("Количество: ", OrderItem.MinQuantity, OrderItem.MaxQuantity);
+    OrderItem position = new OrderItem(drinks[drinkNumber - 1], quantity);
+    int positionCost = position.GetCost();
     orderItems.Add(position);
-    if (position.GetCost() > expensive) expensive = position.GetCost();
-    sum += position.GetCost();
+    if (positionCost > mostExpensiveCost) mostExpensiveCost = positionCost;
+    totalCost += positionCost;
 }
 if (orderItems.Count == 0)
 {
@@ -41,8 +43,8 @@ for (int i = 0; i < drinks.Length; i++)
     }
     Console.WriteLine($"{drinks[i].GetName()}: {cupCount}");
 }
-Console.WriteLine($"\nИтого: {sum} ₽\nСамая дорогая позиция: {expensive} ₽\nСредняя позиция: {sum / (double)orderItems.Count} ₽");
-Console.WriteLine($"Создано позиций: {OrderItem.CreatedCount}");
+Console.WriteLine($"\nИтого: {totalCost} ₽\nСамая дорогая позиция: {mostExpensiveCost} ₽\nСредняя позиция: {totalCost / (double)orderItems.Count} ₽");
+Console.WriteLine($"Создано позиций: {OrderItem.GetCreatedCount()}");
 static class Input
 {
     public static int ReadNumber(string prompt, int min, int max)
@@ -69,14 +71,16 @@ static class Input
 class OrderItem
 {
     public const int MaxQuantity = 10;
+    public const int MinQuantity = 1;
+    public const int ExitCode = 0;
     private Drink _drink;
     private int _quantity;
-    public static int CreatedCount;
+    private static int _createdCount;
     public OrderItem(Drink drink, int quantity)
     {
         _drink = drink;
         _quantity = quantity;
-        CreatedCount++;
+        _createdCount++;
     }
     public void Print(int number)
     {
@@ -93,6 +97,10 @@ class OrderItem
     public Drink GetDrink()
     {
         return _drink;
+    }
+    public static int GetCreatedCount()
+    {
+        return _createdCount;
     }
 }
 class Drink
